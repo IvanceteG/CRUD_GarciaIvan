@@ -206,6 +206,7 @@ function afegirIncidencia() {
   let btnAfegir = document.querySelector("#btnAfegir");
 
   btnAfegir.addEventListener("click", function () {
+    const nuevoID = document.querySelector("#incidencia-id").value;
     const nuevoTitol = document.querySelector("#incidencia-titol").value;
     const nuevoDescripcio = document.querySelector("#incidencia-text").value;
     const nuevoEstat = document.querySelector("#incidencia-estat").value;
@@ -214,6 +215,7 @@ function afegirIncidencia() {
     const nuevoData = document.querySelector("#incidencia-data").value;
 
     incidencies.push({
+      id: nuevoID,
       titol: nuevoTitol,
       descripcio: nuevoDescripcio,
       estat: nuevoEstat,
@@ -221,6 +223,8 @@ function afegirIncidencia() {
       assignat: nuevoAssignat,
       dataCreacio: nuevoData,
     });
+
+    renderTabla();
 
     console.log(incidencies);
   });
